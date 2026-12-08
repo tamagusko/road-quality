@@ -2,10 +2,16 @@
 """Create map with road quality data."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import folium
 import geopandas as gpd
 import pandas as pd
 from streamlit_folium import folium_static
+
+# Natural Earth country boundaries (public domain). This is the former
+# geopandas "naturalearth_lowres" dataset, which geopandas 1.0 removed.
+WORLD_BOUNDARIES = Path(__file__).parent / "data" / "naturalearth_lowres.geojson"
 
 
 def road_quality_map(data: str, center: list) -> None:
@@ -18,8 +24,8 @@ def road_quality_map(data: str, center: list) -> None:
     Returns:
         Map with road quality data.
     """
-    # download geojson data
-    df_world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
+    # load country boundaries
+    df_world = gpd.read_file(WORLD_BOUNDARIES)
 
     df = pd.read_csv(data, encoding="utf-8")
 
